@@ -233,3 +233,8 @@ a { color: inherit; }
 .source-info strong { color: var(--red-light); font-size: 12px; }
 .source-row .source-link { flex: 0 0 auto; }
 @media (max-width: 680px) { .source-row { align-items: stretch; flex-direction: column; } .source-row .source-link { width: 100%; } }
+
+.catalog-origin-badge { position: absolute; z-index: 2; top: 35px; left: 8px; display: inline-flex; align-items: center; padding: 3px 7px; border: 1px solid currentColor; border-radius: 999px; background: rgba(2, 6, 23, .88); font-size: 9px; font-weight: 750; line-height: 1.2; pointer-events: none; }
+.catalog-origin-badge--verde { color: #5eead4; }
+.catalog-origin-badge--rojo { color: #fda4af; }
+.catalog-origin-badge--azul { color: #7dd3fc; }

@@ -1,8 +1,12 @@
 "use strict";
 
+const CURRENT_CATALOG_ID = "rojo";
+const globalCatalogLoader = window.DroidDeskGlobalSearch.createCatalogLoader();
+
 const state = {
   catalog: [], featured: null, type: "all", category: "all", query: "",
-  categoryByType: { all: "all", pelicula: "all", series: "all" }
+  categoryByType: { all: "all", pelicula: "all", series: "all" },
+  externalCatalogs: [], externalLoadPromise: null, externalLoadFailed: false, returnTo: null
 };
 const $ = (selector, root = document) => root.querySelector(selector);
 const elements = {
@@ -46,10 +50,13 @@ function text(tag, className, value) {
   return node;
 }
 
-function localAssetPath(path) {
+function localAssetPath(path, catalogId = CURRENT_CATALOG_ID) {
   if (typeof path !== "string" || !/^images\/[A-Za-z0-9._/-]+$/i.test(path) || path.includes("\\") || path.split("/").includes("..")) return null;
-  const url = new URL(path, window.location.href);
-  if (url.origin !== window.location.origin || !url.pathname.startsWith(new URL(".", window.location.href).pathname)) return null;
+  const catalog = window.DroidDeskGlobalSearch.getCatalog(catalogId);
+  if (!catalog) return null;
+  const base = catalogId === CURRENT_CATALOG_ID ? new URL(".", window.location.href) : new URL(catalog.baseUrl);
+  const url = new URL(path, base);
+  if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return null;
   if (!/\.(?:svg|png|jpe?g|webp)$/i.test(url.pathname)) return null;
   return url.href;
 }
@@ -64,8 +71,8 @@ function safeSourceUrl(value) {
   }
 }
 
-function posterNode(item, className = "poster-image") {
-  const src = localAssetPath(item.poster);
+function posterNode(item, className = "poster-image", catalogId = CURRENT_CATALOG_ID) {
+  const src = localAssetPath(item.poster, catalogId);
   if (!src) {
     const fallback = document.createElement("span");
     fallback.className = "poster-fallback";
@@ -105,15 +112,17 @@ function renderFilters() {
   categories.forEach(category => addChip(category, category));
 }
 
-function createCard(item) {
+function createCard(item, catalogId = CURRENT_CATALOG_ID, globalResult = false) {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "media-card";
+  card.dataset.mediaKey = `${catalogId}:${String(item.id)}`;
   card.setAttribute("aria-label", `Ver detalles de ${item.title}`);
 
   const frame = document.createElement("span");
   frame.className = "poster-frame";
-  frame.append(posterNode(item));
+  frame.append(posterNode(item, "poster-image", catalogId));
+  if (globalResult) frame.append(text("span", `catalog-origin-badge catalog-origin-badge--${catalogId}`, window.DroidDeskGlobalSearch.getCatalog(catalogId)?.label || "Catálogo"));
   const topline = document.createElement("span");
   topline.className = "card-topline";
   topline.append(text("span", `card-type ${typeClasses[item.type] || "series"}`, typeLabels[item.type] || "Contenido"));
@@ -131,7 +140,15 @@ function createCard(item) {
   genres.className = "card-genres";
   (item.genres || []).slice(0, 2).forEach(genre => genres.append(text("span", "genre-pill", genre)));
   card.append(genres);
-  card.addEventListener("click", () => openDetails(item));
+  card.addEventListener("click", () => {
+    if (catalogId === CURRENT_CATALOG_ID) openDetails(item);
+    else {
+      const url = window.DroidDeskGlobalSearch.makeMediaUrl(catalogId, item.id, CURRENT_CATALOG_ID, {
+        query: state.query, type: state.type, category: state.category, genre: "all", scrollY: window.scrollY
+      });
+      if (url) window.location.assign(url);
+    }
+  });
   return card;
 }
 
@@ -144,14 +161,34 @@ function filteredItems() {
 }
 
 function renderCatalog() {
-  const items = filteredItems();
-  elements.grid.replaceChildren(...items.map(createCard));
+  const global = Boolean(state.query.trim());
+  const entries = [{ catalogId: CURRENT_CATALOG_ID, media: state.catalog }, ...state.externalCatalogs];
+  const items = global
+    ? window.DroidDeskGlobalSearch.collectResults(entries, media => window.DroidDeskCategoryFilters.filterMedia(media, { type: state.type, category: state.category, query: state.query }))
+    : filteredItems().map(item => ({ catalogId: CURRENT_CATALOG_ID, item }));
+  elements.grid.replaceChildren(...items.map(result => createCard(result.item, result.catalogId, global)));
   elements.count.textContent = `${items.length} ${items.length === 1 ? "título" : "títulos"}`;
   elements.empty.hidden = items.length > 0;
   if (!state.catalog.length) {
     elements.emptyTitle.textContent = "Catálogo vacío";
     elements.emptyDescription.textContent = "Aún no hay películas ni series para mostrar.";
+  } else if (!items.length && global) {
+    elements.emptyTitle.textContent = state.externalLoadFailed ? "Sin resultados disponibles" : "Sin resultados";
+    elements.emptyDescription.textContent = state.externalLoadFailed
+      ? "La búsqueda local no encontró coincidencias y uno o más catálogos no respondieron."
+      : "No se encontraron coincidencias en los catálogos disponibles.";
   }
+}
+
+function loadGlobalCatalogs() {
+  if (state.externalLoadPromise) return state.externalLoadPromise;
+  state.externalLoadPromise = globalCatalogLoader.loadOthers(CURRENT_CATALOG_ID).then(result => {
+    state.externalCatalogs = result.catalogs;
+    state.externalLoadFailed = result.failedCatalogIds.length > 0;
+    renderCatalog();
+    return result;
+  }).finally(() => { state.externalLoadPromise = null; });
+  return state.externalLoadPromise;
 }
 
 function addTags(parent, values) {
@@ -179,7 +216,10 @@ function openDetails(item) {
   const close = text("button", "detail-close", "×");
   close.type = "button";
   close.setAttribute("aria-label", "Cerrar detalles");
-  close.addEventListener("click", () => elements.dialog.close());
+  close.addEventListener("click", () => {
+    if (state.returnTo) window.location.assign(state.returnTo);
+    else elements.dialog.close();
+  });
   const heading = document.createElement("div");
   heading.className = "detail-heading";
   const poster = document.createElement("div");
@@ -273,10 +313,30 @@ async function start() {
     const catalog = await response.json();
     if (!validateCatalog(catalog)) throw new Error("catalog_invalid");
     state.catalog = catalog.media;
+    const navigation = window.DroidDeskGlobalSearch.readNavigation(window.location.href);
+    state.returnTo = navigation.returnTo;
+    if (navigation.state) {
+      state.type = navigation.state.type;
+      state.category = navigation.state.category;
+      state.query = navigation.state.query;
+      elements.search.value = state.query;
+      const activeType = $(`.main-nav [data-type="${state.type}"]`);
+      if (activeType) { $(".main-nav .is-active")?.classList.remove("is-active"); activeType.classList.add("is-active"); }
+    }
     renderFilters();
     renderCatalog();
+    if (state.query.trim()) loadGlobalCatalogs();
     if (state.catalog.length) updateHero(state.catalog.find(item => item.id === catalog.featuredId) || state.catalog[0]);
     else $("#hero").hidden = true;
+    if (navigation.mediaId) {
+      const target = state.catalog.find(item => String(item.id) === navigation.mediaId);
+      if (target) openDetails(target);
+    }
+    if (navigation.state) {
+      const restoreScroll = () => window.scrollTo(0, navigation.state.scrollY);
+      if (state.externalLoadPromise) state.externalLoadPromise.finally(restoreScroll);
+      else restoreScroll();
+    }
   } catch {
     elements.error.hidden = false;
     elements.heroTitle.textContent = "No se pudo cargar el catálogo";
@@ -301,7 +361,11 @@ $(".main-nav").addEventListener("click", event => {
   renderCatalog();
 });
 elements.heroDetails.addEventListener("click", () => { if (state.featured) openDetails(state.featured); });
-elements.search.addEventListener("input", () => { state.query = elements.search.value; renderCatalog(); });
+elements.search.addEventListener("input", () => {
+  state.query = elements.search.value;
+  renderCatalog();
+  if (state.query.trim()) loadGlobalCatalogs();
+});
 $("#clear-filters").addEventListener("click", () => {
   state.query = "";
   state.category = "all";
