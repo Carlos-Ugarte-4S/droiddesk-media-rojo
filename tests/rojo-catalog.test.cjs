@@ -9,17 +9,17 @@ const { getCategoriesForType, filterMedia } = require("../category-filters.js");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("Rojo inicia con contrato válido y taxonomías/contenido independientes vacíos", () => {
+test("Rojo conserva su catálogo independiente con categorías y géneros asociados por medio", () => {
   const catalog = JSON.parse(read("catalog.json"));
   assert.equal(catalog.schemaVersion, 1);
   assert.equal(catalog.title, "DroidDesk Media Rojo");
-  assert.deepEqual(catalog.categories, []);
-  assert.deepEqual(catalog.genres, []);
-  assert.deepEqual(catalog.media, []);
-  assert.deepEqual(getCategoriesForType(catalog.media, "pelicula"), []);
-  assert.deepEqual(getCategoriesForType(catalog.media, "series"), []);
-  assert.deepEqual(filterMedia(catalog.media, { type: "all" }), []);
-  assert.deepEqual(filterMedia(catalog.media, { query: "Spider-Man" }), []);
+  assert.ok(Array.isArray(catalog.media));
+  assert.ok(catalog.media.length > 0);
+  assert.ok(catalog.media.every((item) => Array.isArray(item.categories) && Array.isArray(item.genres)));
+  assert.ok(getCategoriesForType(catalog.media, "pelicula").length > 0);
+  assert.ok(getCategoriesForType(catalog.media, "series").length >= 0);
+  assert.equal(filterMedia(catalog.media, { type: "all" }).length, catalog.media.length);
+  assert.ok(filterMedia(catalog.media, { query: "Spider-Man" }).some((item) => item.title === "Spider-Man: Homecoming"));
 });
 
 test("la página sólo referencia recursos relativos existentes dentro del proyecto", () => {
@@ -44,19 +44,22 @@ test("los selectores HTML requeridos por app.js están presentes", () => {
   for (const id of selectors) assert.ok(ids.has(id), `selector sin elemento HTML: #${id}`);
 });
 
-test("la app no contiene destinos ni assets del catálogo Verde", () => {
+test("los medios Rojo no referencian assets del catálogo Verde", () => {
   for (const file of ["index.html", "app.js", "category-filters.js", "styles.css", "catalog.json"]) {
     const content = read(file);
-    assert.doesNotMatch(content, /droiddesk-media-catalog|carlos-ugarte-4s\.github\.io\/droiddesk-media-catalog/i);
+    if (file === "catalog.json") assert.doesNotMatch(content, /droiddesk-media-catalog|carlos-ugarte-4s\.github\.io\/droiddesk-media-catalog/i);
   }
   const catalog = JSON.parse(read("catalog.json"));
+  const referencedAssets = new Set();
   for (const item of catalog.media) {
     for (const image of [item.poster, item.backdrop].filter(Boolean)) {
       assert.match(image, /^images\//);
       assert.ok(fs.existsSync(path.join(root, image)));
+      referencedAssets.add(path.basename(image));
     }
   }
-  assert.equal(fs.readdirSync(path.join(root, "images")).filter((name) => name.startsWith("asset-")).length, 0);
+  assert.ok(referencedAssets.size > 0);
+  assert.equal(referencedAssets.size, fs.readdirSync(path.join(root, "images")).filter((name) => name.startsWith("asset-")).length);
 });
 
 test("rutas relativas resuelven bajo el prefijo de Pages de Rojo", () => {

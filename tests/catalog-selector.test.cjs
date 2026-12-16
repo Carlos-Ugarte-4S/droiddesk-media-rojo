@@ -7,11 +7,11 @@ const path = require("node:path");
 const test = require("node:test");
 
 const root = path.resolve(__dirname, "..");
-const current = path.basename(root) === "droiddesk-media-rojo" ? "rojo" : "verde";
+const current = path.basename(root).includes("rojo") ? "rojo" : path.basename(root).includes("azul") ? "azul" : "verde";
 const pagesPrefix = current === "rojo" ? "/droiddesk-media-rojo/" : "/droiddesk-media-catalog/";
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("selector mantiene su configuración de enlaces independiente del catálogo", () => {
+test("selector ofrece los tres catálogos con enlaces activos e independientes", () => {
   const script = read("catalog-selector.js");
   assert.match(read("index.html"), new RegExp(`data-catalog-current="${current}"`));
   assert.match(script, /DroidDesk Media Verde/);
@@ -19,9 +19,10 @@ test("selector mantiene su configuración de enlaces independiente del catálogo
   assert.match(script, /DroidDesk Media Azul/);
   assert.ok(script.includes("https://carlos-ugarte-4s.github.io/droiddesk-media-catalog/"));
   assert.ok(script.includes("https://carlos-ugarte-4s.github.io/droiddesk-media-rojo/"));
-  assert.ok(script.includes('azul: { label: "DroidDesk Media Azul", url: null'));
+  assert.ok(script.includes('azul: { label: "DroidDesk Media Azul", url: "https://carlos-ugarte-4s.github.io/droiddesk-media-azul/"'));
   assert.match(script, /aria-current/, "la opción actual se señala de forma accesible");
-  assert.match(script, /aria-disabled/);
+  assert.match(script, /DroidDesk Media Verde[\s\S]*DroidDesk Media Rojo[\s\S]*DroidDesk Media Azul/);
+  assert.equal(script.includes('url: null'), false, "ningún catálogo aparece como próximamente");
   assert.equal(script.includes("window.open"), false);
   assert.equal(script.includes("target="), false);
 });
@@ -30,7 +31,8 @@ test("el selector ofrece interacción semántica, teclado y cierre fuera del men
   const html = read("index.html");
   const script = read("catalog-selector.js");
   const css = read("styles.css");
-  assert.match(html, /<button class="brand-mark catalog-selector-trigger"[^>]*aria-haspopup="menu"/);
+  assert.match(html, /<button class="catalog-selector-trigger"[^>]*aria-haspopup="menu"/);
+  assert.match(html, /<span class="brand-copy"><strong>DroidDesk<\/strong><span>Media Rojo<\/span><\/span>/);
   assert.match(html, /id="catalog-selector-menu"[^>]*role="menu"[^>]*hidden/);
   assert.match(script, /ArrowDown/);
   assert.match(script, /ArrowUp/);

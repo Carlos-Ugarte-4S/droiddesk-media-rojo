@@ -4,7 +4,7 @@
   const catalogs = {
     verde: { label: "DroidDesk Media Verde", url: "https://carlos-ugarte-4s.github.io/droiddesk-media-catalog/", color: "verde" },
     rojo: { label: "DroidDesk Media Rojo", url: "https://carlos-ugarte-4s.github.io/droiddesk-media-rojo/", color: "rojo" },
-    azul: { label: "DroidDesk Media Azul", url: null, color: "azul" }
+    azul: { label: "DroidDesk Media Azul", url: "https://carlos-ugarte-4s.github.io/droiddesk-media-azul/", color: "azul" }
   };
   const current = document.documentElement.dataset.catalogCurrent;
   if (!Object.hasOwn(catalogs, current)) return;
