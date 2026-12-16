@@ -3,7 +3,7 @@
   "title": "DroidDesk Media Rojo",
   "notice": "Vista previa local del catálogo DroidDesk Media Rojo.",
   "featuredId": "media-97da06ac3a6aa50d",
-  "generatedAt": "2026-12-16T02:15:33.185Z",
+  "generatedAt": "2026-12-16T02:20:51.873Z",
   "media": [
     {
       "id": "media-97da06ac3a6aa50d",
@@ -18,7 +18,18 @@
         "Superhéroes"
       ],
       "genres": [],
-      "sources": []
+      "sources": [
+        {
+          "provider": "video.playspelis.com",
+          "url": "https://video.playspelis.com/es/detail/movie/lc1XPZMBvGJPhMiht7bmx-Spider-Man-Homecoming",
+          "language": "Español Latino",
+          "audioVariant": "Doblaje Original",
+          "quality": "720p",
+          "subtitles": [
+            "Español"
+          ]
+        }
+      ]
     },
     {
       "id": "media-8238b2111e0d668d",
