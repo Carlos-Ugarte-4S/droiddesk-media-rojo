@@ -4,7 +4,24 @@
   "notice": "Catálogo independiente de DroidDesk Media Rojo.",
   "featuredId": null,
   "generatedAt": null,
-  "categories": [],
+  "categories": [
+    "Superhéroes"
+  ],
   "genres": [],
-  "media": []
+  "media": [
+    {
+      "id": "spider-man-homecoming",
+      "title": "Spider-Man: Homecoming",
+      "year": 2017,
+      "type": "pelicula",
+      "status": "disponible",
+      "description": "Peter Parker busca equilibrar su vida escolar con sus responsabilidades como héroe, mientras una nueva amenaza pone a prueba su ingenio y valentía.",
+      "poster": "images/spider-man-homecoming.webp",
+      "categories": [
+        "Superhéroes"
+      ],
+      "genres": [],
+      "sources": []
+    }
+  ]
 }
