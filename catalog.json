@@ -3,7 +3,7 @@
   "title": "DroidDesk Media Rojo",
   "notice": "Vista previa local del catálogo DroidDesk Media Rojo.",
   "featuredId": "media-97da06ac3a6aa50d",
-  "generatedAt": "2026-12-16T02:20:51.873Z",
+  "generatedAt": "2026-12-16T02:28:01.507Z",
   "media": [
     {
       "id": "media-97da06ac3a6aa50d",
@@ -85,6 +85,37 @@
           "language": "Español Latino",
           "audioVariant": "Doblaje Oficial",
           "quality": "1080p FHD",
+          "subtitles": [
+            "Español"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media-384fe8516bad2ce9",
+      "type": "pelicula",
+      "title": "Leprechaun (La noche del duende)",
+      "alt_title": "Leprechaun (La noche del duende)",
+      "year": 1993,
+      "rating": 5.8,
+      "description": "Un hombre roba una bolsa con monedas de oro perteneciente a un duende irlandés malvado y logra encerrarlo utilizando un trébol de cuatro hojas. Diez años después, el duende es liberado accidentalmente y comienza una aterradora persecución para recuperar su tesoro, sembrando el caos y asesinando a quienes se interpongan en su camino.",
+      "status": "disponible",
+      "poster": "images/asset-bcf91869be68e7d6acd846f460d55c5962539ee1bfb29f3bd97c7a6917ed67e5.webp",
+      "backdrop": null,
+      "categories": [
+        "Terror"
+      ],
+      "genres": [
+        "Ciencia ficcion",
+        "Terror"
+      ],
+      "sources": [
+        {
+          "provider": "peliculaplay.com",
+          "url": "https://peliculaplay.com/es/detail/movie/R3QLcXdINqyn6zRdjxf8c-Leprechaun",
+          "language": "Español Latino",
+          "audioVariant": "Doblaje Oficial",
+          "quality": "720p HD",
           "subtitles": [
             "Español"
           ]
