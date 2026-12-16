@@ -3,7 +3,7 @@
   "title": "DroidDesk Media Rojo",
   "notice": "Vista previa local del catálogo DroidDesk Media Rojo.",
   "featuredId": "media-97da06ac3a6aa50d",
-  "generatedAt": "2026-12-16T16:07:53.143Z",
+  "generatedAt": "2026-12-16T16:13:26.885Z",
   "media": [
     {
       "id": "media-97da06ac3a6aa50d",
@@ -113,6 +113,37 @@
         {
           "provider": "peliculaplay.com",
           "url": "https://peliculaplay.com/es/detail/movie/R3QLcXdINqyn6zRdjxf8c-Leprechaun",
+          "language": "Español Latino",
+          "audioVariant": "Doblaje Oficial",
+          "quality": "720p HD",
+          "subtitles": [
+            "Español"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media-3aed908ff2594778",
+      "type": "pelicula",
+      "title": "Batman 1989",
+      "alt_title": "Batman 1989",
+      "year": 1989,
+      "rating": 8.3,
+      "description": "Bruce Wayne, un millonario que lleva una doble vida como Batman, protege Gotham City del crimen. Su principal enemigo será el Joker, un peligroso criminal que amenaza con sembrar el caos en la ciudad.",
+      "status": "disponible",
+      "poster": "images/asset-25bf87878ad8b950e75fc5e92a3fa19ee62e9703db0301555d97af54ee3f550b.jpg",
+      "backdrop": null,
+      "categories": [
+        "SuperHeroes"
+      ],
+      "genres": [
+        "Accion",
+        "Superheroes"
+      ],
+      "sources": [
+        {
+          "provider": "ww1.123fimsfree.com",
+          "url": "https://ww1.123flmsfree.com/es/detail/movie/rYxXlTxKP17l8Hzo5A6Ji-Batman",
           "language": "Español Latino",
           "audioVariant": "Doblaje Oficial",
           "quality": "720p HD",
