@@ -1,27 +1,84 @@
 {
   "schemaVersion": 1,
   "title": "DroidDesk Media Rojo",
-  "notice": "Catálogo independiente de DroidDesk Media Rojo.",
-  "featuredId": null,
-  "generatedAt": null,
-  "categories": [
-    "Superhéroes"
-  ],
-  "genres": [],
+  "notice": "Vista previa local del catálogo DroidDesk Media Rojo.",
+  "featuredId": "media-97da06ac3a6aa50d",
+  "generatedAt": "2026-12-16T02:15:33.185Z",
   "media": [
     {
-      "id": "spider-man-homecoming",
+      "id": "media-97da06ac3a6aa50d",
+      "type": "pelicula",
       "title": "Spider-Man: Homecoming",
       "year": 2017,
-      "type": "pelicula",
-      "status": "disponible",
       "description": "Peter Parker busca equilibrar su vida escolar con sus responsabilidades como héroe, mientras una nueva amenaza pone a prueba su ingenio y valentía.",
-      "poster": "images/spider-man-homecoming.webp",
+      "status": "disponible",
+      "poster": "images/asset-2aec14d34a7b1387b800c3e4c6d4a19420480b9bf7125c90a7c8db108ed9e9d8.webp",
+      "backdrop": null,
       "categories": [
         "Superhéroes"
       ],
       "genres": [],
       "sources": []
+    },
+    {
+      "id": "media-8238b2111e0d668d",
+      "type": "pelicula",
+      "title": "Moana Live Action",
+      "alt_title": "Moana Live Action",
+      "year": 2026,
+      "rating": 6.8,
+      "description": "Película de aventura y fantasía de Disney que sigue a Moana, una joven navegante elegida por el océano para emprender una peligrosa travesía más allá de los arrecifes de su isla. Junto al semidiós Maui, deberá enfrentarse a diversos desafíos y superar grandes obstáculos para restaurar la prosperidad de su pueblo.",
+      "status": "disponible",
+      "poster": "images/asset-1f69389132500340abeeb80f2faeacab9f559151eff461ba2caa509ada4e0881.webp",
+      "backdrop": null,
+      "categories": [
+        "Fantasia"
+      ],
+      "genres": [
+        "Fantasía"
+      ],
+      "sources": [
+        {
+          "provider": "play.cuevana19.com",
+          "url": "https://play.cuevana19.com/es/detail/movie/dGWohgBn4Hm9pf9yyOcVc-Moana",
+          "language": "Español Latino",
+          "audioVariant": "Doblaje Oficial",
+          "quality": "720p HD",
+          "subtitles": [
+            "Español"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media-2eb1787cd0bf2f91",
+      "type": "anime",
+      "title": "One Piece",
+      "alt_title": "One Piece",
+      "year": 2001,
+      "rating": 8,
+      "description": "La historia sigue a Monkey D. Luffy, un joven que obtiene poderes de goma tras comer una Fruta del Diablo. Inspirado por el legendario Rey de los Piratas, Gol D. Roger, Luffy reúne una tripulación única para navegar el Grand Line y encontrar el tesoro supremo: el One Piece.",
+      "status": "disponible",
+      "poster": "images/asset-9c8041425aca124755df319d72dcdbcca45f0bdce713d72e5ad0325bd3f2a763.webp",
+      "backdrop": null,
+      "categories": [
+        "Anime"
+      ],
+      "genres": [
+        "Animacion"
+      ],
+      "sources": [
+        {
+          "provider": "latino.solo.com",
+          "url": "https://latino.solo-latino.com/es/detail/drama/MdpUkP2oMneAfFppRBkY4-One-Piece/1",
+          "language": "Español Latino",
+          "audioVariant": "Doblaje Oficial",
+          "quality": "1080p FHD",
+          "subtitles": [
+            "Español"
+          ]
+        }
+      ]
     }
   ]
 }
