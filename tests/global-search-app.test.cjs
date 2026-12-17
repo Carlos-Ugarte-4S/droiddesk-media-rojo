@@ -14,6 +14,6 @@ assert.match(app, /loadOthers\(CURRENT_CATALOG_ID\)/);
 assert.match(app, /makeMediaUrl\(catalogId, item\.id, CURRENT_CATALOG_ID/);
 assert.match(app, /readNavigation\(window\.location\.href\)/);
 assert.match(app, /if \(target\) openDetails\(target\)/);
-assert.match(app, /if \(state\.returnTo\) window\.location\.assign\(state\.returnTo\)/);
+assert.match(app, /if \(state\.returnTo\) \{[\s\S]*?window\.location\.assign\(state\.returnTo\)/);
 assert.match(app, /localAssetPath\(item\.poster, catalogId\)/);
 console.log(`global-search-app: ${expected} integration contract passed`);
